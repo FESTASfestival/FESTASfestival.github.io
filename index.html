@@ -34,31 +34,29 @@
 body{margin:0;background:var(--fondo);color:var(--testo);font-family:Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
 .portale{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr}
 
-header{padding:clamp(20px,3.4vh,40px) var(--m) clamp(18px,3vh,32px)}
-h1{margin:0 0 0 -.05em;font-weight:900;font-size:min(25.5vw,39vh);line-height:.8;letter-spacing:-.015em}
-header p{margin:clamp(14px,2.6vh,28px) 0 0;font-size:clamp(20px,2.5vw,38px);line-height:1.2}
+header{text-align:center;padding:clamp(20px,3.4vh,40px) var(--m) clamp(18px,3vh,32px)}
+h1{margin:0;font-weight:900;font-size:clamp(72px,min(9vw,15vh),170px);line-height:.8;letter-spacing:-.015em}
+header p{margin:clamp(12px,2vh,22px) 0 0;font-size:clamp(18px,1.6vw,28px);line-height:1.2}
 
 /* Due metà, come l'anello del logo: ocra a sinistra, blu a destra */
 .edizioni{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:360px}
 .edizione{
-  position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;
+  position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:center;text-align:center;
   padding:var(--m);color:#fff;text-decoration:none;
 }
 .edizione::before{content:"";position:absolute;inset:0;z-index:-1;background-position:50% 50%;background-size:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.nexus{background:#B04E00}
+.nexus{background:#B04E00;padding-right:calc(var(--logo)/2 + 32px)}
 .nexus::before{background-image:url(assets/mappa.jpg);mix-blend-mode:multiply}
 .sanita{background:#0B3D63;padding-left:calc(var(--logo)/2 + 32px)}
 .sanita::before{background-image:url(assets/linee-scuro.svg);background-position:50% 38%}
-.edizione h2{margin:0;font-weight:900;font-size:clamp(34px,min(6vw,10.5vh),104px);line-height:.96;letter-spacing:-.01em}
+.edizione h2{margin:0;font-weight:900;font-size:clamp(34px,min(4vw,7.4vh),76px);line-height:.96;letter-spacing:-.01em}
 .edizione h2 span{display:block}
-.edizione p{margin:.8em 0 0;font-size:clamp(16px,1.6vw,24px);line-height:1.35}
-.edizione .vai{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em}
+.edizione p{margin:.8em 0 0;font-size:clamp(16px,1.25vw,21px);line-height:1.35}
 .nexus h2,.nexus p{text-shadow:0 0 10px #7A3600,0 0 4px #7A3600}
 .sanita h2,.sanita p{text-shadow:0 0 10px #0B3D63,0 0 4px #0B3D63}
 .edizione:focus-visible{outline:4px solid #fff;outline-offset:-10px}
 @media (hover:hover){
   .edizione:hover::before{transform:scale(1.06)}
-  .edizione:hover .vai{text-decoration-thickness:4px}
 }
 
 .logo{position:absolute;left:50%;top:50%;width:var(--logo);height:var(--logo);transform:translate(-50%,-50%);border-radius:50%;background:#fff;pointer-events:none}
@@ -66,8 +64,9 @@ header p{margin:clamp(14px,2.6vh,28px) 0 0;font-size:clamp(20px,2.5vw,38px);line
 /* Telefono e schermi stretti: il logo sale, i testi restano sotto */
 @media (max-width:800px),(max-aspect-ratio:1/1){
   :root{--logo:clamp(136px,38vw,380px)}
-  header p{font-size:clamp(20px,3.6vw,38px)}
-  .edizione{padding:calc(var(--logo) + 72px) var(--m) calc(var(--m) + 8px)}
+  h1{font-size:min(25.5vw,39vh)}
+  header p{margin-top:clamp(14px,2.6vh,28px);font-size:clamp(20px,3.6vw,38px)}
+  .edizione{justify-content:flex-end;padding:calc(var(--logo) + 72px) var(--m) calc(var(--m) + 8px)}
   .edizione h2{font-size:clamp(34px,9.6vw,104px)}
   .edizione p{font-size:clamp(15px,2.7vw,28px)}
   .edizione p br{display:none}
@@ -87,12 +86,10 @@ header p{margin:clamp(14px,2.6vh,28px) 0 0;font-size:clamp(20px,2.5vw,38px);line
     <a class="edizione nexus" href="https://festas2026.github.io/nexus/index_it.html">
       <h2><span>2026</span> <span>NEXUS</span></h2>
       <p><span>Centro storico</span> <span>di Napoli</span><br><strong>22-26 giugno 2026</strong></p>
-      <p class="vai">Vai al sito 2026</p>
     </a>
     <a class="edizione sanita" href="https://festasfestival.github.io/2027/index.html">
       <h2><span>2027</span> <span>Sanità</span></h2>
       <p><span>Rione Sanità,</span> <span>Napoli</span><br><strong>Ottobre 2027</strong></p>
-      <p class="vai">Vai al sito 2027</p>
     </a>
     <img class="logo" src="assets/logo-festas.png" width="793" height="793" alt="Logo FESTAS: un fiore a forma di atomo sorretto da una mano">
   </main>
